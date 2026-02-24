@@ -6,7 +6,7 @@ import { minutesToPx, topPxFropmStartDateTime } from './utils';
 function VenueColumn({ venue, screenings }: { venue?: Venue, screenings: Screening[] }) {
 	return (
 		<>
-			<div className="day-column-header">
+			<div className="day-column-header text-center">
 				{venue?.name}
 			</div>
 			<div className="screening-column">

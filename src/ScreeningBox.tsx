@@ -92,7 +92,7 @@ export default function ScreeningBox({ screening, style }: { screening: Screenin
 							onClick={(e) => e.stopPropagation()}
 							target="_blank"
 							rel="noreferrer"
-							className="screening-url-link"
+							className="screening-url-link ml-2"
 						>
 							Linkki
 						</a>
