@@ -95,3 +95,25 @@ This application was designed with specific user requirements:
 - Screening data must be provided in the expected JSON format
 - The 10-screening limit is a soft warning only; the application does not prevent tagging more than 10 paid screenings as #selected
 - Time conflict detection does not account for travel time between venues (15 minutes recommended)
+
+## React
+
+## Component Structure
+[App](src/App.tsx)
+├── Header
+│   ├── StatsBar              (Valittu: X näytöstä | Maksullisia: Y/10)
+│   ├── ActionButtons         (Tyhjennä tagit)
+│   └── Legend                (Sarjojen väriselitteet)
+├── [ScheduleView](src/ScheduleView.tsx)
+│   └── [DaySection](src/DaySection.tsx)            (per päivä, esim. "Pe 6.3.")
+│       ├── [DayHeader](src/DayHeader.tsx)         (päivämäärä)
+│       ├── [TimeGutter](src/TimeGutter.tsx)        (aikasarake vasemmalla: 09:00–23:00)
+│       └── [VenueColumn](src/VenueColumn.tsx)       (per sali)
+│           ├── VenueHeader   (salin nimi)
+│           └── [ScreeningBox](src/ScreeningBox.tsx)  (yksittäinen näytös)
+│               ├── BoxContent (title, code, time, duration)
+│               ├── TagChips   (näkyvät tagit)
+│               └── TagMenu    (⋯ -valikko)
+├── WarningPanel              (päällekkäisyysvaroitukset)
+└── SelectionSummary          (valittujen lista alhaalla)
+    └── SelectionItem         (yksittäinen valittu näytös + Poista-nappi)

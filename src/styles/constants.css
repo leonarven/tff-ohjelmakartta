@@ -1,0 +1,21 @@
+:root {
+
+	--tff-start-hour: 9;
+	--tff-end-hour: 24;
+
+	--tff-px-per-minute: 2px;
+
+	--tff-column-width: 180px;
+	--tff-column-header-height: 40px;
+
+	--tff-header-height: 60px;
+
+	--tff-time-gutter-width: 50px;
+	--tff-time-gutter-height: calc( var(--tff-px-per-minute) * 60 );
+
+	--tff-tag-color-selected: #ffd700;
+	--tff-tag-color-interested: #87ceeb;
+	--tff-tag-color-notinterested: #888888;
+	--tff-tag-color-seura-vikunja: #ff69b4;
+	--tff-tag-color-seura-manuli: #ffa500;
+}

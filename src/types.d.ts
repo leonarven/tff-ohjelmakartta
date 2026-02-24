@@ -23,9 +23,19 @@ export interface Screening {
   title: string;
   seriesId: string;
   venueId: string;
-  date: string;            // ISO date string, e.g. "2026-03-09"
-  startTime: string;       // "HH:mm" format
-  endTime: string;         // "HH:mm" format
+
+  startDateTime: Date;
+  endDateTime: Date;
+
+  /** @example "2026-03-09" */
+  dateStr: string;            // ISO date string, e.g. "2026-03-09"
+
+  /** @example "18:00" */
+  startTimeStr: string;       // "HH:mm" format
+
+  /** @example "19:30" */
+  endTimeStr: string;         // "HH:mm" format
+
   durationMinutes: number;
   url?: string;
   isFree: boolean;
@@ -99,15 +109,6 @@ export interface AppConfig {
   gridConfig: GridConfig;
 }
 
-// ---- Festival Data (top-level JSON structure) ----
-
-export interface FestivalData {
-  days: DayColumn[];
-  series: Series[];
-  venues: Venue[];
-  screenings: Screening[];
-}
-
 // ---- DOM Helper Types ----
 
 /** Callback for screening click/toggle */
@@ -126,6 +127,7 @@ export interface TimeRange {
   venueId: string;
 }
 
+/** structure of festivalData.json */
 export interface FestivalDataJSON {
 	days: {
 		date: string;
@@ -153,3 +155,9 @@ export interface FestivalDataJSON {
 		url?: string | null;
 	}[];
 }
+
+
+export type TagName = 'selected' | 'interested' | 'notinterested' | 'seura-vikunja' | 'seura-manuli';
+  
+// Tagien tila: Map<TagName, Set<screeningId>>
+export type TagState = Record<TagName, string[]>;

@@ -1,0 +1,286 @@
+@import "./constants.css";
+
+
+@import "./layout.css";
+
+.day-column-header {
+	height: var(--tff-column-header-height);
+}
+
+
+/* Screening Column Container */
+.screening-column {
+	min-height: 40px;
+	position: relative;
+	min-width: var(--tff-column-width);
+}
+
+/* Screening Box Base Styles */
+.screening-box {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	padding: 4px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 10px;
+	overflow: hidden;
+	border: 2px solid transparent;
+	transition: all 0.2s;
+	width: 100%;
+	box-sizing: border-box;
+	
+	
+	box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.screening-box.tag-menu-open,
+.screening-box:hover {
+	/* transform: scale(1.02); */
+	transform: translateY(-2px);
+	z-index: 100;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+	height: auto !important;
+}
+
+.screening-box .screening-url-link {
+	display: none;
+}
+
+.screening-box:hover .screening-url-link {
+	display: inline-block;
+}
+
+/* Tag Styling */
+.screening-box.tag-interested,
+.screening-box.tag-seura-vikunja,
+.screening-box.tag-seura-manuli,
+.screening-box.selected {
+	box-shadow: 0 0 13px rgba(255, 255, 0, 0.2);
+}
+
+
+.screening-box.tag-seura-vikunja::after,
+.screening-box.tag-seura-manuli::after {
+	display: block;
+	position: absolute;
+	right: 0px;
+	bottom: 0px;
+	font-size: 1rem;
+}
+
+.screening-box.tag-seura-vikunja::after {
+	content: 'V';
+}
+
+.screening-box.tag-seura-manuli::after {
+	content: 'M';
+}
+
+.screening-box.tag-interested {
+	border: 6px solid #00ff0055;
+}
+
+.screening-box.selected {
+	border: 6px solid #00ff00;
+	box-shadow: 0 0 13px rgba(255, 255, 0, 0.5);
+}
+
+.screening-box.tag-notinterested {
+	opacity: 0.3;
+	box-shadow: none;
+	border: none;
+}
+
+.screening-box.conflict {
+	border: 3px solid #ff0000 !important;
+	box-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
+	opacity: 1 !important;
+}
+
+
+
+
+
+
+
+
+/* Screening Content */
+.screening-title {
+	font-weight: bold;
+	margin-bottom: 2px;
+}
+
+.screening-code {
+	opacity: 0.8;
+	font-size: 9px;
+}
+
+.screening-time {
+	opacity: 0.7;
+	font-size: 9px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Tag Chips */
+.screening-tag-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin-top: 2px;
+}
+
+.tag-chip {
+	display: inline-block;
+	padding: 2px 4px;
+	border-radius: 2px;
+	font-size: 8px;
+	background-color: rgba(255, 215, 0, 0.3);
+	border: 1px solid rgba(255, 215, 0, 0.6);
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.15s ease;
+}
+
+.tag-chip:hover {
+	background-color: rgba(255, 215, 0, 0.5);
+}
+
+.tag-chip-interested {
+	background-color: rgba(135, 206, 235, 0.3);
+	border-color: rgba(135, 206, 235, 0.6);
+}
+
+.tag-chip-interested:hover {
+	background-color: rgba(135, 206, 235, 0.5);
+}
+
+.tag-chip-notinterested {
+	background-color: rgba(136, 136, 136, 0.3);
+	border-color: rgba(136, 136, 136, 0.6);
+}
+
+.tag-chip-notinterested:hover {
+	background-color: rgba(136, 136, 136, 0.5);
+}
+
+.tag-chip-seura-vikunja {
+	background-color: rgba(255, 105, 180, 0.3);
+	border-color: rgba(255, 105, 180, 0.6);
+}
+
+.tag-chip-seura-vikunja:hover {
+	background-color: rgba(255, 105, 180, 0.5);
+}
+
+.tag-chip-seura-manuli {
+	background-color: rgba(255, 165, 0, 0.3);
+	border-color: rgba(255, 165, 0, 0.6);
+}
+
+.tag-chip-seura-manuli:hover {
+	background-color: rgba(255, 165, 0, 0.5);
+}
+
+/* Tag Menu Button */
+.tag-menu-btn {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	margin: 0;
+	border: 1px solid #666;
+	background-color: rgba(50, 50, 50, 0.8);
+	color: #fff;
+	cursor: pointer;
+	font-size: 12px;
+	border-radius: 2px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tag-menu-btn:hover {
+	background-color: rgba(100, 100, 100, 0.9);
+}
+
+/* Tag Menu Dropdown */
+.tag-menu {
+	position: absolute;
+	top: 24px;
+	right: 2px;
+	background-color: rgba(50, 50, 50, 0.98);
+	backdrop-filter: blur(4px);
+	border: 1px solid #666;
+	border-radius: 4px;
+	padding: 4px;
+	z-index: 1001;
+	min-width: 140px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+	animation: tagMenuFadeIn 0.15s ease-out;
+}
+
+@keyframes tagMenuFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.tag-menu label {
+	display: flex;
+	align-items: center;
+	padding: 6px 8px;
+	cursor: pointer;
+	font-size: 11px;
+	color: #fff;
+	user-select: none;
+	border-radius: 2px;
+	transition: background-color 0.1s ease;
+}
+
+.tag-menu label:hover {
+	background-color: rgba(100, 100, 100, 0.5);
+}
+
+.tag-menu input[type="checkbox"] {
+	margin-right: 8px;
+	cursor: pointer;
+	width: 14px;
+	height: 14px;
+	accent-color: var(--tff-tag-color-selected);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.time-gutter-item {
+	border-top: 1px solid rgba(255,255,255,0.1);
+}
