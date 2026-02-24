@@ -43,6 +43,10 @@
 	height: auto !important;
 }
 
+.screening-box.tag-menu-open {
+	overflow: unset !important;
+}
+
 .screening-box .screening-url-link {
 	display: none;
 }
