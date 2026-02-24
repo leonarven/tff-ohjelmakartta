@@ -20,45 +20,68 @@ interface TagContextType {
 
 const TagContext = createContext<TagContextType | undefined>(undefined);
 
+
+
+
+/**
+ * Helper to parse tags from URL hash using URLSearchParams
+ * @param hash - URL hash with tags (e.g. "#?tag[selected]=a,b,c&tag[interested]=d,e" or "#?tag%5Bselected%5D=a%2Cb%2Cc&tag%5Binterested%5D=d%2Ce" )
+ * @returns TagState object
+ */
+export const parseHash = (hash: string): TagState => {
+	const result: TagState = {};
+	if (!hash) return result;
+	
+	let cleanedHash = hash.startsWith('#') ? hash.slice(1) : hash;
+	if (cleanedHash.startsWith('?')) {
+		cleanedHash = cleanedHash.slice(1);
+	}
+	
+	const params = new URLSearchParams(cleanedHash);
+	params.forEach((ids, key) => {
+		// Extract tag name from "tag[name]" format
+		const tagMatch = key.match(/^tag\[([^\]]+)\]$/);
+		if (tagMatch) {
+			const tagName = tagMatch[1];
+			result[tagName] = new Set(ids.split(',').filter(Boolean));
+		}
+	});
+	
+	return result;
+};
+
+/**
+ * Muunnetaan state URL-hashiksi
+ * @returns Encoded string with tags (e.g. #?tag%5Bselected%5D=KK10-02%2CIK2-01%2CGXYZ2-02%2CIK8-01%2CERIK-CALIGARI-01%2CUK1-01%2CUH-RET-01%2CIK1-01%2CGXYZ3-01%2CIK4-01%2CKK11-02)
+ */
+export const serializeHash = (state: TagState): string => {
+	const params = new URLSearchParams();
+	
+	Object.entries(state).forEach(([key, ids]) => {
+		if (ids.size > 0) {
+			params.set(`tag[${key}]`, [...ids].join(','));
+		}
+	});
+	
+	const serialized = params.toString();
+	return serialized ? '#?' + serialized : '#?';
+};
+
+
+export function hasTag( tagState: TagState, tag: TagName, screeningId: ScreeningId ): boolean {
+	return tagState[tag]?.has(screeningId) || false;
+}
+
+export function selectedCount( tagState: TagState ): number {
+	return Object.values(tagState).reduce((acc, set) => acc + set.size, 0);
+}
+
+
+
 export const TagProvider: React.FC<{children: React.ReactNode}> = ({ children }) => {
 	const location = useLocation();
 	const navigate = useNavigate();
 
-	// Helper to parse tags from URL hash using URLSearchParams
-	// Supports format: "#?tag[selected]=a,b,c&tag[interested]=d,e"
-	const parseHash = (hash: string): TagState => {
-		const result: TagState = {};
-		if (!hash) return result;
-		
-		let cleanedHash = hash.startsWith('#') ? hash.slice(1) : hash;
-		if (cleanedHash.startsWith('?')) {
-			cleanedHash = cleanedHash.slice(1);
-		}
-		
-		const params = new URLSearchParams(cleanedHash);
-		params.forEach((ids, key) => {
-			// Extract tag name from "tag[name]" format
-			const tagMatch = key.match(/^tag\[([^\]]+)\]$/);
-			if (tagMatch) {
-				const tagName = tagMatch[1];
-				result[tagName] = new Set(ids.split(',').filter(Boolean));
-			}
-		});
-		
-		return result;
-	};
-	const serializeHash = (state: TagState): string => {
-		const params = new URLSearchParams();
-		
-		Object.entries(state).forEach(([key, ids]) => {
-			if (ids.size > 0) {
-				params.set(`tag[${key}]`, [...ids].join(','));
-			}
-		});
-		
-		const serialized = params.toString();
-		return serialized ? '#?' + serialized : '#?';
-	};
 	
 	// Initialize tag state from location.hash
 	const [tagState, setTagState] = useState<TagState>(() => parseHash(location.hash));
@@ -110,14 +133,13 @@ export const TagProvider: React.FC<{children: React.ReactNode}> = ({ children })
 	}, []);
 	
 	// Derived values
-	const selectedCount = useMemo(
-		() => Object.values(tagState).reduce((acc, set) => acc + set.size, 0),
-		[tagState]
-	);
+	const selectedCountFn = useMemo(() => {
+		return selectedCount( tagState );
+	}, [ tagState ]);
 
-	const hasTag = useCallback((tag: TagName, screeningId: ScreeningId) => {
-		return tagState[tag]?.has(screeningId) || false;
-	}, [tagState]);
+	const hasTagFn = useCallback((tag: TagName, screeningId: ScreeningId) => {
+		return hasTag( tagState, tag, screeningId );
+	}, [ tagState ]);
 	
 	// Dummy logic for paid tags, replace with your paid-logic
 	const paidTagNames: TagName[] = ['paid']; // Or fetch from config
@@ -157,9 +179,9 @@ export const TagProvider: React.FC<{children: React.ReactNode}> = ({ children })
 		tagState,
 		addTag,
 		removeTag,
-		hasTag,
+		hasTag: hasTagFn,
 		clearAllTags,
-		selectedCount,
+		selectedCount: selectedCountFn,
 		paidSelectedCount,
 		overlaps,
 	};
