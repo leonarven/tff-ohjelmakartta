@@ -1,7 +1,7 @@
 export const GRID_CONFIG = {
 	startHour: 9,
 	endHour: 24,
-	pxPerMinute: 2,
+	pxPerMinute: 1,
 	columnWidth: 180,
 	headerHeight: 60,
 	timeGutterWidth: 50,

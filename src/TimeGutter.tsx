@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { GRID_CONFIG } from "./constants";
-import { hoursToPx } from "./utils";
+import { hoursToPx } from "./timeUtils";
 
 function TimeGutter() {
 	

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import ScreeningBox from './ScreeningBox';
 import type { Screening, Venue } from './types';
-import { minutesToPx, topPxFropmStartDateTime } from './utils';
+import { minutesToPx, topPxFropmStartDateTime } from './timeUtils';
 
 function VenueColumn({ venue, screenings }: { venue?: Venue, screenings: Screening[] }) {
 	return (

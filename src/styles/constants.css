@@ -3,7 +3,7 @@
 	--tff-start-hour: 9;
 	--tff-end-hour: 24;
 
-	--tff-px-per-minute: 2px;
+	/* --tff-px-per-minute: 2px; Muuttuja asetetaan #root:iin muuttujalla ScheduleView.tsx:ssa */
 
 	--tff-column-width: 180px;
 	--tff-column-header-height: 40px;
